@@ -41,7 +41,7 @@
 | kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX          |    1.040    |    0.888    |    0.675    |    0.636    |    0.993    |
 | kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX          |    1.039    |    0.876    |    0.678    |    0.637    |    0.986    |
 | kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX |    1.054    |    1.017    |    0.891    |    0.872    |    1.010    |
-| kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX         |    1.039    |    0.876    |    0.678    |    0.643    | ***0.976*** |
+| kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX         |    1.039    |    0.876    |    0.678    |    0.643    |  **0.976**  |
 | kanzi -x64 -b 64m -l 9                               |    1.000    |    1.000    |    1.000    |    1.000    |    1.000    |
 | kanzi -x64 -b 96m -l 9                               |    1.000    |    1.000    |    1.000    |    1.000    |    1.000    |
 | kanzi -x64 -b 256m -l 9                              |    1.000    |    1.000    |    1.000    |    1.001    |    1.000    |
