@@ -39,8 +39,8 @@ The worst case for this combination relative to kanzi level 9 is for the rather 
 [[size-v05|Test-file-descriptions#size-v05]] (3.5 MiB) file,
 giving a 11.8% larger compressed size than kanzi level 9.
 
-The 2nd worst case among the 29 test files is for [[bible|Test-file-descriptions#bible]] (4.3 MiB) with TEXT+RLT+PACK&TPAQX
-only 2% larger than level 9.
+The 2nd worst case among the 29 test files is for [[bashref|Test-file-descriptions#bashref]] (846 KiB) with TEXT+RLT+PACK&TPAQX
+being 4% larger than level 9.
 
 The current definition of level 9 performs with much less stability among the 29 test files.
 
