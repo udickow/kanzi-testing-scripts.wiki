@@ -36,18 +36,18 @@ because it is the most stable one among all test files and 64m-vs-256m block siz
 It also has the lowest median relative size among the 29 test files (97.5-97.6% of kanzi -b 64m -l 9).
 
 The worst case for this combination relative to kanzi level 9 is for the rather small
-[[Test-file-descriptions#size-v05|size-v05]] (3.5 MiB) file,
+[[size-v05|Test-file-descriptions#size-v05]] (3.5 MiB) file,
 giving a 11.8% larger compressed size than kanzi level 9.
 
-The 2nd worst case among the 29 test files is for [[Test-file-descriptions#bible|bible]] (4.3 MiB) with TEXT+RLT+PACK&TPAQX
+The 2nd worst case among the 29 test files is for [[bible|Test-file-descriptions#bible]] (4.3 MiB) with TEXT+RLT+PACK&TPAQX
 only 2% larger than level 9.
 
 The current definition of level 9 performs with much less stability among the 29 test files.
 
-For the files [[Test-file-descriptions#j-191m|j-191M]] (191 MiB) and [[Test-file-descriptions#wine-trc|wine-trc]] (264 MiB)
+For the files [[j-191M|Test-file-descriptions#j-191m-191M]] (191 MiB) and [[wine-trc|Test-file-descriptions#wine-trc]] (264 MiB)
 block size 256m makes level 9 generate 3.1 and 1.9 times larger output than block size 64m, as we see in the table below.
 
-For the files [[Test-file-descriptions#j-205m|j-205M]] (204.4 MiB) and [[Test-file-descriptions#boot30|boot30]] (24 MiB)
+For the files [[j-205M|Test-file-descriptions#j-205m]] (204.4 MiB) and [[boot30|Test-file-descriptions#boot30]] (24 MiB)
 both block size 256m and 64m give much worse results for level 9 than for TEXT+RLT+PACK&TPAQX, although for the latter
 it's by far even better to use level 6 or a custom BWT(S) combination with TPAQ(X).
 

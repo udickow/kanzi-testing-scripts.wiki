@@ -731,7 +731,7 @@ and 1-threaded default xz; with the optimal block size of 256m it's still worse 
 best zstd and xz with option -e.
 
 Adding in the PACK transform, in addition to the RLT and TEXT
-[[Home|already part of level 8 and 9]],
+[[already part of level 8 and 9|Home]],
 fixes the problem (without need of any LZ or BWT variant),
 giving compression ratios even better than zpaq for the same choice of block size (64 MiB or 256 MiB).
 
