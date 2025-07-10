@@ -41,6 +41,9 @@ giving a 11.8% larger compressed size than kanzi level 9.
 
 The 2nd worst case among the 29 test files is for [[bashref|Test-file-descriptions#bashref]] (846 KiB) with TEXT+RLT+PACK&TPAQX
 being 4% larger than level 9.
+(Actually 4-4.5% worse for equal block size for [[.wine|Test-file-descriptions#wine]] (99 MiB) but you get back at
+0-1 byte difference if using EXE+TEXT+RLT+PACK&TPAQX as level 9 replacement, and this added EXE doesn't
+disturb the other size improvements for this combination at all).
 
 The current definition of level 9 performs with much less stability among the 29 test files.
 
