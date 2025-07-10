@@ -44,7 +44,7 @@ only 2% larger than level 9.
 
 The current definition of level 9 performs with much less stability among the 29 test files.
 
-For the files [[j-191M|Test-file-descriptions#j-191m-191M]] (191 MiB) and [[wine-trc|Test-file-descriptions#wine-trc]] (264 MiB)
+For the files [[j-191M|Test-file-descriptions#j-191m]] (191 MiB) and [[wine-trc|Test-file-descriptions#wine-trc]] (264 MiB)
 block size 256m makes level 9 generate 3.1 and 1.9 times larger output than block size 64m, as we see in the table below.
 
 For the files [[j-205M|Test-file-descriptions#j-205m]] (204.4 MiB) and [[boot30|Test-file-descriptions#boot30]] (24 MiB)
