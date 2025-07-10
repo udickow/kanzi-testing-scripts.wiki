@@ -3,50 +3,51 @@
 - ***Best*** compression
 -  **2nd best** compression unless kanzi was best
 -   *3rd best* compression if kanzi was neither best nor 2nd best
-- Median: median of all 28 test file values (14 values are <= median, the other 14 are >= median)
+- Median: median of all 29 test file values (14 values are <= median, the other 14 are >= median)
 
-# Sizes relative to “kanzi -x64 -b 64m -l 9” for 2nd page of test input files, and median of all 28
+# Sizes relative to “kanzi -x64 -b 64m -l 9” for 2nd page of test input files, and median of all 29
 
 | Compressor                                           |     bashref |     spilres |      boot39 |      boot30 |      Median |
 | ---------------------------------------------------- | ----------: | ----------: | ----------: | ----------: | ----------: |
 |                                                      |        HTML |        HTML |        Text |        Text |     Various |
-| cat                                                  |    8.715    |   52.667    |  170.836    |   67.091    |   26.545    |
-| xz -T1 --delta=dist=4 --lzma2=preset=7e,lc=4         |    2.407    |    1.490    |    0.856    |    0.733    |    2.128    |
-| gzip -9                                              |    1.756    |    2.890    |    7.951    |    1.747    |    2.345    |
-| bzip2                                                |    1.224    |    1.062    |    2.035    |    0.852    |    1.583    |
-| zstd --ultra -22                                     |    1.395    |    1.247    |    0.753    |    0.710    |    1.410    |
-| lrzip -p1                                            |    1.449    |    1.645    |    0.918    |    1.147    |    1.447    |
-| xz -T1 --lzma2=preset=9e,dict=256MiB                 |    1.362    |    1.148    |    0.735    |    0.706    |    1.280    |
-| xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB       |    1.358    |    1.141    |    0.732    |    0.705    |    1.275    |
-| kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX           |    1.212    |    0.780    | ***0.411*** |    0.312    |    1.229    |
-| kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ           |    1.205    | ***0.774*** |    0.415    |    0.295    |    1.229    |
-| 7za a -m0=ppmd:mem=26:o=22                           |    1.131    |    1.333    |    2.377    |    1.037    |    1.322    |
-| 7za a -m0=ppmd:mem=26:o=13                           |    1.069    |    1.544    |    3.749    |    1.166    |    1.341    |
-| kanzi -x64 -b 64m -l 6                               |    1.154    |    0.885    |    0.528    |    0.301    |    1.259    |
-| kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ      |    1.138    |    0.826    |    0.485    | ***0.289*** |    1.207    |
-| 7za a -m0=ppmd:mem=31:o=32                           |    1.146    |    1.117    |    1.871    |    0.929    |    1.292    |
-| bzip3                                                |    1.151    |    1.085    |    0.854    |    0.628    |    1.254    |
-| bzip3 -b256                                          |    1.151    |    1.085    |    0.854    |    0.567    |    1.247    |
-| 7za a -m0=ppmd:mem=28:o=14                           |    1.067    |    1.514    |    3.574    |    1.129    |    1.327    |
-| lrzip -zp1                                           |    1.200    |    1.497    |    0.890    |    1.020    |    1.275    |
+| cat                                                  |    8.715    |   52.667    |  170.836    |   67.091    |   26.989    |
+| xz -T1 --delta=dist=4 --lzma2=preset=7e,lc=4         |    2.407    |    1.490    |    0.856    |    0.733    |    2.101    |
+| gzip -9                                              |    1.756    |    2.890    |    7.951    |    1.747    |    2.372    |
+| bzip2                                                |    1.224    |    1.062    |    2.035    |    0.852    |    1.592    |
+| zstd --ultra -22                                     |    1.395    |    1.247    |    0.753    |    0.710    |    1.395    |
+| lrzip -p1                                            |    1.449    |    1.645    |    0.918    |    1.147    |    1.445    |
+| xz -T1 --lzma2=preset=9e,dict=256MiB                 |    1.362    |    1.148    |    0.735    |    0.706    |    1.266    |
+| xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB       |    1.358    |    1.141    |    0.732    |    0.705    |    1.261    |
+| kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX           |    1.212    |    0.780    | ***0.411*** |    0.312    |    1.222    |
+| kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ           |    1.205    | ***0.774*** |    0.415    |    0.295    |    1.227    |
+| 7za a -m0=ppmd:mem=26:o=22                           |    1.131    |    1.333    |    2.377    |    1.037    |    1.318    |
+| 7za a -m0=ppmd:mem=26:o=13                           |    1.069    |    1.544    |    3.749    |    1.166    |    1.324    |
+| kanzi -x64 -b 64m -l 6                               |    1.154    |    0.885    |    0.528    |    0.301    |    1.244    |
+| kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ      |    1.138    |    0.826    |    0.485    | ***0.289*** |    1.168    |
+| 7za a -m0=ppmd:mem=31:o=32                           |    1.146    |    1.117    |    1.871    |    0.929    |    1.277    |
+| bzip3                                                |    1.151    |    1.085    |    0.854    |    0.628    |    1.164    |
+| bzip3 -b256                                          |    1.151    |    1.085    |    0.854    |    0.567    |    1.170    |
+| 7za a -m0=ppmd:mem=28:o=14                           |    1.067    |    1.514    |    3.574    |    1.129    |    1.321    |
+| lrzip -zp1                                           |    1.200    |    1.497    |    0.890    |    1.020    |    1.251    |
 | kanzi -x64 -b 64m -t PACK+ZRLT+PACK -e TPAQX         |    1.095    |    0.983    |    0.723    |    0.681    |    1.005    |
-| kanzi -x64 -b 64m -t PACK -e TPAQX                   |    1.095    |    0.981    |    0.731    |    0.707    |    1.004    |
-| zpaq a ... -m46                                      |    1.045    |    1.140    |    0.653    |    1.345    |    1.115    |
+| kanzi -x64 -b 64m -t PACK -e TPAQX                   |    1.095    |    0.981    |    0.731    |    0.707    |    1.003    |
+| zpaq a ... -m46                                      |    1.045    |    1.140    |    0.653    |    1.345    |    1.110    |
 | kanzi -x64 -b 256m -t RLT+PACK -e TPAQX              |    1.095    |    0.913    |    0.726    |    0.677    |    1.000    |
-| kanzi -x64 -b 64m -t ZRLT+TEXT+ZRLT -e TPAQX         |    1.037    |    1.017    |    1.104    |    1.035    |    1.035    |
-| kanzi -x64 -b 64m -t MM+ZRLT -e TPAQX                |    1.024    |    1.018    |    1.095    |    1.094    |    1.022    |
+| kanzi -x64 -b 64m -t ZRLT+TEXT+ZRLT -e TPAQX         |    1.037    |    1.017    |    1.104    |    1.035    |    1.036    |
+| kanzi -x64 -b 64m -t MM+ZRLT -e TPAQX                |    1.024    |    1.018    |    1.095    |    1.094    |    1.021    |
 | kanzi -x64 -b 64m -t ZRLT+RLT -e TPAQX               |    1.025    |    1.008    |    1.082    |    1.088    |    1.006    |
 | kanzi -x64 -b 64m -t RLT -e TPAQX                    |    1.025    |    1.000    |    1.076    |    1.085    |    1.000    |
-| kanzi -x64 -b 64m -t TEXT -e TPAQX                   |  **0.997**  |    1.023    |    1.007    |    1.002    |    1.002    |
-| kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX          |    1.040    |    0.888    |    0.675    |    0.636    |    0.993    |
-| kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX          |    1.039    |    0.876    |    0.678    |    0.637    |    0.986    |
+| kanzi -x64 -b 64m -t TEXT -e TPAQX                   |  **0.997**  |    1.023    |    1.007    |    1.002    |    1.003    |
+| kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX          |    1.040    |    0.888    |    0.675    |    0.636    |    0.991    |
+| kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX          |    1.039    |    0.876    |    0.678    |    0.637    |    0.976    |
 | kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX |    1.054    |    1.017    |    0.891    |    0.872    |    1.010    |
-| kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX         |    1.039    |    0.876    |    0.678    |    0.643    |  **0.976**  |
+| kanzi -x64 -b 256m -t TEXT+PACK+RLT -e TPAQX         |    1.040    |    0.888    |    0.675    |    0.640    |    0.977    |
+| kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX         |    1.039    |    0.876    |    0.678    |    0.643    |  **0.975**  |
 | kanzi -x64 -b 64m -l 9                               |    1.000    |    1.000    |    1.000    |    1.000    |    1.000    |
 | kanzi -x64 -b 96m -l 9                               |    1.000    |    1.000    |    1.000    |    1.000    |    1.000    |
 | kanzi -x64 -b 256m -l 9                              |    1.000    |    1.000    |    1.000    |    1.001    |    1.000    |
 | kanzi -x64 -b 256m -t RLT+TEXT+PACK -e TPAQX         |    1.040    |    0.913    |    0.675    |    0.641    |    1.000    |
-| zpaq a ... -m56                                      | ***0.982*** |    0.963    |    0.970    |    0.867    |    0.966    |
+| zpaq a ... -m56                                      | ***0.982*** |    0.963    |    0.970    |    0.867    | ***0.963*** |
 | zpaq a ... -m58                                      | ***0.982*** |    0.963    |    0.970    |    0.867    | ***0.963*** |
 
 # Sizes in bytes for test input files, page 2 of 5
@@ -85,6 +86,7 @@
 | kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX          |    103395    |     18122    |     24878    |    239523    |
 | kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX          |    103255    |     17874    |     24994    |    239763    |
 | kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX |    104756    |     20751    |     32871    |    328180    |
+| kanzi -x64 -b 256m -t TEXT+PACK+RLT -e TPAQX         |    103395    |     18122    |     24878    |    241067    |
 | kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX         |    103255    |     17874    |     24994    |    242267    |
 | kanzi -x64 -b 64m -l 9                               |     99396    |     20403    |     36875    |    376509    |
 | kanzi -x64 -b 96m -l 9                               |     99396    |     20403    |     36875    |    376509    |

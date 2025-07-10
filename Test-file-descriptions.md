@@ -1,4 +1,4 @@
-# Description and some compression ratios of each of the 28 test files
+# Description and some compression ratios of each of the 29 test files
 
 The first 5 files in the set come from standard compression benchmarks.
 
@@ -12,12 +12,14 @@ Some compression ratios (here and in all of the below sorted in increasing order
 
 * 2.7 gzip -9
 * 3.4 bzip2
+* 3.6 zstd --ultra -22
 * 3.7 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 4.0 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 4.2 kanzi -x64 -b 64m -l 6
 * 4.3 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 4.3 bzip3
 * 4.4 7za a -m0=ppmd:mem=28:o=14
+* 4.8 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 4.8 kanzi -x64 -b 64m -l 9
 * 4.8 zpaq a ... -m56
 
@@ -29,18 +31,20 @@ Some compression ratios:
 
 * 2.7 gzip -9
 * 3.4 bzip2
+* 3.9 zstd --ultra -22
 * 4.0 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 4.3 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 4.6 kanzi -x64 -b 64m -l 6
 * 4.6 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 4.7 7za a -m0=ppmd:mem=31:o=32
 * 4.8 bzip3 -b256
+* 5.2 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
 * 5.2 kanzi -x64 -b 96m -l 9
 * 5.2 zpaq a ... -m58
 
 ## silesia
 
-Single file *silesia.tar* created by GNU tar 1.34 with the command `tar cf ../silesia.tar *` in a directory containing the 12 files of the [Silesia corpus](http://www.mattmahoney.net/dc/silesia.html).  The files were thus packed in alphabetical order, getting my username etc packed too, so this unfortunately won't match byte-for-byte the Silesia tests of other users:
+Single 202.1 MiB file *silesia.tar* created by GNU tar 1.34 with the command `tar cf ../silesia.tar *` in a directory containing the 12 files of the [Silesia corpus](http://www.mattmahoney.net/dc/silesia.html).  The files were thus packed in alphabetical order, getting my username etc packed too, so this unfortunately won't match byte-for-byte the Silesia tests of other users:
 ```
 $ tar tvf silesia.tar
 -rw-r--r-- ukd/ukd    10192446 2024-12-12 21:04 dickens
@@ -60,22 +64,26 @@ Some compression ratios:
 
 * 3.1 gzip -9
 * 3.9 bzip2
+* 4.0 zstd --ultra -22
 * 4.2 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 4.3 kanzi -x64 -b 64m -l 6
 * 4.4 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 4.4 xz -T1 --lzma2=preset=9e,dict=256MiB
 * 4.4 7za a -m0=ppmd:mem=28:o=14
 * 4.5 bzip3
+* 5.1 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
 * 5.1 kanzi -x64 -b 64m -l 9
+* 5.1 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 5.3 zpaq a ... -m56
 
 ## bible
 
-[World English Bible](https://en.wikipedia.org/wiki/World_English_Bible) in file *web.txt* from this [encode.su thread](https://encode.su/threads/4314-World-English-Bible-benchmark-results).
+[World English Bible](https://en.wikipedia.org/wiki/World_English_Bible) in 4.3 MiB file *web.txt* from this [encode.su thread](https://encode.su/threads/4314-World-English-Bible-benchmark-results).
 
 Some compression ratios:
 
 * 3.4 gzip -9
+* 4.5 zstd --ultra -22
 * 4.6 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 4.8 bzip2
 * 5.2 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
@@ -83,12 +91,14 @@ Some compression ratios:
 * 5.6 bzip3
 * 5.6 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 5.6 7za a -m0=ppmd:mem=28:o=14
+* 6.3 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
+* 6.4 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
 * 6.4 zpaq a ... -m56
 * 6.5 kanzi -x64 -b 64m -l 9
 
 ## calgary
 
-[Calgary Corpus](https://en.wikipedia.org/wiki/Calgary_corpus) tar file in old V7 format created by unpacking all 18 files in the [downloadable full set](https://corpus.canterbury.ac.nz/descriptions/#calgary), removing paper3-6 and packing them in alphabetical order with a tar command that forces owner and group to 0 (root):
+[Calgary Corpus](https://en.wikipedia.org/wiki/Calgary_corpus) 3.0 MiB tar file in old V7 format created by unpacking all 18 files in the [downloadable full set](https://corpus.canterbury.ac.nz/descriptions/#calgary), removing paper3-6 and packing them in alphabetical order with a tar command that forces owner and group to 0 (root):
 ```
 $ tar -c --owner=0 --group=0 --format=v7 -f ../calgary14-root-v7.tar *
 
@@ -116,6 +126,7 @@ So still not an "official" single-file version but closer to being reproducible 
 Some compression ratios:
 
 * 3.1 gzip -9
+* 3.7 zstd --ultra -22
 * 3.7 bzip2
 * 3.7 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 3.8 xz -T1 --lzma2=preset=9e,dict=256MiB
@@ -124,6 +135,7 @@ Some compression ratios:
 * 4.0 bzip3
 * 4.2 7za a -m0=ppmd:mem=31:o=32
 * 4.6 kanzi -x64 -b 64m -l 9
+* 4.6 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 4.8 zpaq a ... -m56
 
 ## tar-etc
@@ -150,10 +162,12 @@ Some compression ratios:
 *  7.7 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 *  7.9 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 *  8.7 7za a -m0=ppmd:mem=28:o=14
+*  8.7 zstd --ultra -22
 *  8.8 bzip3
 *  9.6 xz -T1 --lzma2=preset=9e,dict=256MiB
 * 11.8 zpaq a ... -m56
 * 11.8 kanzi -x64 -b 64m -l 9
+* 11.8 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 
 ## bashref
 
@@ -162,6 +176,7 @@ The [GNU Bash 5.2.15 HTML reference manual bashref.html](https://git.savannah.gn
 Some compression ratios:
 
 * 5.0 gzip -9
+* 6.2 zstd --ultra -22
 * 6.4 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 7.1 bzip2
 * 7.2 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
@@ -169,7 +184,9 @@ Some compression ratios:
 * 7.6 bzip3
 * 7.7 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 8.2 7za a -m0=ppmd:mem=28:o=14
+* 8.4 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 8.7 kanzi -x64 -b 64m -l 9
+* 8.7 kanzi -x64 -b 64m -t TEXT -e TPAQX
 * 8.9 zpaq a ... -m56
 
 ## spilres
@@ -200,6 +217,7 @@ Some compression ratios:
 * 52.7 kanzi -x64 -b 64m -l 9
 * 54.7 zpaq a ... -m56
 * 59.5 kanzi -x64 -b 64m -l 6
+* 60.1 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 63.7 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 67.5 kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX
 * 68.1 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
@@ -236,12 +254,16 @@ Some compression ratios:
 *  83.9 bzip2
 *  91.3 7za a -m0=ppmd:mem=31:o=32
 * 150.2 kanzi -x64 -b 64m -l 4
+* 150.4 kanzi -x64 -b 64m -l 8
 * 170.8 kanzi -x64 -b 64m -l 9
 * 176.1 zpaq a ... -m56
 * 196.6 kanzi -x64 -b 64m -l 7
 * 200.1 bzip3
+* 223.3 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQ
 * 226.9 zstd --ultra -22
 * 233.4 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
+* 252.0 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
+* 252.9 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 253.2 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
 * 261.8 zpaq a ... -m46
 * 273.8 kanzi -x64 -b 64m -l 5
@@ -282,34 +304,49 @@ Like in the previous file, each line is colored/enhanced with ANSI escape sequen
 
 Some compression ratios:
 
+*   1.4 kanzi -x64 -b 64m -t RLT+TEXT -e NONE
+*   2.4 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e NONE
 *  38.4 gzip -9
 *  49.9 zpaq a ... -m46
+*  55.0 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e NONE
+*  62.7 kanzi -x64 -b 64m -l 8
 *  67.1 kanzi -x64 -b 64m -l 9
+*  67.1 kanzi -x64 -b 64m -t RLT+TEXT -e TPAQX
+*  68.0 kanzi -x64 -b 64m -t TEXT+ROLZ -e NONE
 *  72.2 7za a -m0=ppmd:mem=31:o=32
 *  74.7 kanzi -x64 -b 64m -l 4
+*  74.7 kanzi -x64 -b 64m -t TEXT+PACK+ROLZ -e NONE
 *  77.4 zpaq a ... -m56
 *  78.7 bzip2
+*  89.8 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQ
 *  94.5 zstd --ultra -22
 *  95.2 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
+* 105.4 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 105.5 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
+* 106.0 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 106.8 bzip3
 * 118.3 bzip3 -b256
 * 125.3 kanzi -x64 -b 64m -l 7
+* 165.7 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e HUFFMAN
+* 198.8 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e FPAQ
 * 199.4 kanzi -x64 -b 64m -l 5
 * 215.3 kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX
 * 222.7 kanzi -x64 -b 64m -l 6
 * 227.1 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
+* 228.1 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQX
+* 228.9 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e CM
+* 232.0 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQX
 * 232.4 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 
 Here kanzi level 6 gives a 3.3 times smaller result than level 9.
 Best kanzi is almost 3.5 times better for size than level 9.
 
-Even the very fast level 4 is better than level 9 due to the usefulness of the PACK transform in this case.
+Even the very fast level 4 creates slightly smaller output than level 9.
 But again the BWT(S) is the most useful transform here to shrink the thousands of identical lines to a very small size.
 
 ## hcp
 
-File *hcp.html* is a 2-line HTML file.  Line 1 is a small header line.  Line 2 is a several megabytes large table of bridge handicap ratings, including links in each row.  Small excerpt from the large line 2:
+The 4.9 MiB file *hcp.html* is a 2-line HTML file.  Line 1 is a small header line.  Line 2 is a large table of bridge handicap ratings, including links in each row.  Small excerpt from the large line 2:
 ```
 [...]<TD><A HREF='klubhac.php?Klubnr=1172'>One-eyed Jacks</A></TD><TD align=center>-1,60</TD></TR><TR class="MasterPointEqualRow"><TD align=center>13</TD><TD><A HREF='LookUpHAC.php[...]
 ```
@@ -326,12 +363,14 @@ Some compression ratios:
 * 24.0 7za a -m0=ppmd:mem=26:o=22
 * 27.0 kanzi -x64 -b 64m -l 9
 * 27.3 zpaq a ... -m56
+* 27.8 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 27.9 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
+* 27.9 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 28.3 kanzi -x64 -b 64m -t RLT -e TPAQX
 
 ## make-g
 
-Text file *make-j8_gcc1320.txt* contains 32448 lines of output of a `make -j8` build of gcc 13.2.0 from source.  Most lines are very long.  3 random lines from the file:
+The 13.7 MiB text file *make-j8_gcc1320.txt* contains 32448 lines of output of a `make -j8` build of gcc 13.2.0 from source.  Most lines are very long.  3 random lines from the file:
 ```
 $ xzcat make-j8_gcc1320.txt.xz | shuf | head -3
 /usr/local/src/build/gcc1320/./gcc/xgcc -B/usr/local/src/build/gcc1320/./gcc/ -B/opt/gcc-13.2.0/x86_64-pc-linux-gnu/bin/ -B/opt/gcc-13.2.0/x86_64-pc-linux-gnu/lib/ -isystem /opt/gcc-13.2.0/x86_64-pc-linux-gnu/include -isystem /opt/gcc-13.2.0/x86_64-pc-linux-gnu/sys-include   -fno-checking -O2 -march=skylake -O2  -O2 -march=skylake -DIN_GCC    -W -Wall -Wno-narrowing -Wwrite-strings -Wcast-qual -Wno-format -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition  -isystem ./include  -fpic -mlong-double-80 -DUSE_ELF_SYMVER -fcf-protection -mshstk -g -DIN_LIBGCC2 -fbuilding-libgcc -fno-stack-protector  -fpic -mlong-double-80 -DUSE_ELF_SYMVER -fcf-protection -mshstk -I. -I. -I../.././gcc -I../../../../pub/gcc-13.2.0/libgcc -I../../../../pub/gcc-13.2.0/libgcc/. -I../../../../pub/gcc-13.2.0/libgcc/../gcc -I../../../../pub/gcc-13.2.0/libgcc/../include -I../../../../pub/gcc-13.2.0/libgcc/config/libbid -DENABLE_DECIMAL_BID_FORMAT -DHAVE_CC_TLS  -DUSE_TLS  -o _absvsi2_s.o -MT _absvsi2_s.o -MD -MP -MF _absvsi2_s.dep -DSHARED -DL_absvsi2 -c ../../../../pub/gcc-13.2.0/libgcc/libgcc2.c
@@ -351,11 +390,13 @@ Some compression ratios:
 * 109.3 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 117.2 kanzi -x64 -b 64m -l 9
 * 129.6 zpaq a ... -m56
+* 131.9 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
+* 132.0 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 132.1 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
 
 ## make-w
 
-Text file *make-j8_wine_3.3.txt* contains 39407 lines of output of a `make -j8` 32-bit build of [wine-3.3-235-g1c8c9308e7](https://gitlab.winehq.org/wine/wine/-/tree/1c8c9308e74abe5e5d85dfe722dea10e60092e7c) (bleeding edge as of 2018-03-15).  Snippet from inside the file:
+The 3.3 MiB text file *make-j8_wine_3.3.txt* contains 39407 lines of output of a `make -j8` 32-bit build of [wine-3.3-235-g1c8c9308e7](https://gitlab.winehq.org/wine/wine/-/tree/1c8c9308e74abe5e5d85dfe722dea10e60092e7c) (bleeding edge as of 2018-03-15).  Snippet from inside the file:
 ```
 gcc -m32 -c -o write.o ../../../../git/wine/tools/wmc/write.c -I. -I../../../../git/wine/tools/wmc \
   -I../../include -I../../../../git/wine/include -D__WINESRC__ -Wall -pipe -fno-strict-aliasing \
@@ -394,11 +435,13 @@ Some compression ratios:
 * 41.8 7za a -m0=ppmd:mem=26:o=22
 * 52.3 kanzi -x64 -b 64m -l 9
 * 56.8 zpaq a ... -m56
+* 58.9 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
+* 59.0 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 59.0 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 
 ## wine-trc
 
-Text file *wine-bridgecentral_c_wine1.5.0_relay_fpbug_CENSORED_fc16_1.out* contains 4173275 lines (almost 264 MiB) of Wine 1.5.0 trace output (`WINEDEBUG=+seh,+relay`) on Fedora 16 Linux with the wine_gecko-1.5-x86 debug libraries to analyze a [floating point bug in Mozilla Gecko 1.4 and 1.5](https://bugs.winehq.org/show_bug.cgi?id=30465).
+The 263.9 MiB text file *wine-bridgecentral_c_wine1.5.0_relay_fpbug_CENSORED_fc16_1.out* contains 4173275 lines of Wine 1.5.0 trace output (`WINEDEBUG=+seh,+relay`) on Fedora 16 Linux with the wine_gecko-1.5-x86 debug libraries to analyze a [floating point bug in Mozilla Gecko 1.4 and 1.5](https://bugs.winehq.org/show_bug.cgi?id=30465).
 
 20 random lines from the file, sorted:
 ```
@@ -437,17 +480,24 @@ Some compression ratios:
 *  67.9 zstd --ultra -22
 *  68.2 bzip3 -b256
 *  72.4 kanzi -x64 -b 64m -l 9
+*  76.3 kanzi -x64 -b 256m -t TEXT+PACK+RLT -e TPAQX
 *  76.3 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
 *  76.5 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 *  79.9 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 *  80.3 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
+*  81.0 kanzi -x64 -l 9
+*  87.8 kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX
 *  95.9 zpaq a ... -m56
 * 101.1 zpaq a ... -m58
+* 105.6 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
 * 110.1 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 110.1 kanzi -x64 -b 64m -t RLT+PACK -e TPAQX
 * 116.5 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 
-Note that for this file `kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX` is the clear winner at only 62.2% the size of `kanzi -x64 -b 64m -l 9` -- and that using larger than 64 MiB block size with kanzi level 9 only makes compression worse, almost a factor 2 worse with 256 MiB block size.  Best zpaq compression is about 15% larger than best kanzi for this file.
+Note that for this file `kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX` is the clear winner
+at only 62.2% the size of `kanzi -x64 -b 64m -l 9` -- and that using larger than 32 MiB block size with kanzi level 9
+only makes compression worse, more than a factor 2 worse with 256 MiB block size.
+Best zpaq compression is about 15% larger than best kanzi for this file.
 
 ## gst
 
@@ -483,6 +533,7 @@ mpegaudioparse:   Klass                    Codec/Parser/Audio
 Some compression ratios:
 
 * 10.7 gzip -9
+* 19.3 zstd --ultra -22
 * 20.8 bzip2
 * 21.2 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 24.4 7za a -m0=ppmd:mem=31:o=32
@@ -493,6 +544,7 @@ Some compression ratios:
 * 40.1 zpaq a ... -m56
 * 45.8 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 45.8 kanzi -x64 -b 64m -l 9
+* 47.1 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
 * 50.2 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 
 ## j-fc23
@@ -515,6 +567,7 @@ Some compression ratios:
 
 *  8.4 gzip -9
 * 12.8 bzip2
+* 30.5 zstd --ultra -22
 * 32.3 kanzi -x64 -b 64m -l 6
 * 32.4 7za a -m0=ppmd:mem=31:o=32
 * 35.8 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
@@ -524,8 +577,10 @@ Some compression ratios:
 * 56.7 zpaq a ... -m56
 * 58.4 kanzi -x64 -b 64m -l 9
 * 58.9 zpaq a ... -m58
+* 59.6 kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX
 * 61.7 kanzi -x64 -b 256m -l 9
 * 68.9 kanzi -x64 -b 256m -t RLT+TEXT+PACK -e TPAQX
+* 69.2 kanzi -x64 -b 256m -t TEXT+PACK+RLT -e TPAQX
 * 69.2 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
 
 ## j-fc36
@@ -544,10 +599,11 @@ mar 17 22:16:31 HOSTNAME wireplumber[3722]: stopped by signal: Termineret
 maj 26 10:20:02 HOSTNAME kernel: pci 0000:00:02.1: enabling Extended Tags
 jun 05 17:34:04 HOSTNAME systemd[1]: Stopped target network.target - Network.
 ```
-Some compression ratios (64m and 256m numbers are exactly the same for kanzi for this 33 MiB file):
+Some compression ratios (tested 64m and 256m numbers are exactly the same for kanzi for this 33 MiB file):
 
 *  7.7 gzip -9
 * 13.0 bzip2
+* 30.2 zstd --ultra -22
 * 33.8 7za a -m0=ppmd:mem=28:o=14
 * 34.8 kanzi -x64 -b 64m -l 6
 * 35.8 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
@@ -558,6 +614,8 @@ Some compression ratios (64m and 256m numbers are exactly the same for kanzi for
 * 57.8 kanzi -x64 -b 64m -l 9
 * 59.9 kanzi -x64 -b 64m -t RLT+PACK -e TPAQX
 * 60.4 kanzi -x64 -b 64m -t PACK -e TPAQX
+* 60.5 kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX
+* 65.2 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
 * 65.2 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 65.4 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 
@@ -583,9 +641,12 @@ Some compression ratios:
 *  49.1 7za a -m0=ppmd:mem=31:o=32
 *  63.3 bzip2
 * 112.0 kanzi -x64 -b 256m -l 9
+* 138.7 kanzi -x64 -b 256m -t TEXT+PACK+RLT -e TPAQX
+* 220.0 zstd --ultra -22
 * 225.5 kanzi -x64 -b 64m -l 6
 * 248.9 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 259.6 bzip3 -b256
+* 272.1 kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX
 * 273.0 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 294.1 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 318.7 zpaq a ... -m56
@@ -598,6 +659,81 @@ Some compression ratios:
 * 408.5 kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX
 
 This is the file used in [Example 2](https://github.com/udickow/kanzi-testing-scripts?tab=readme-ov-file#example-2----interrupted-run-with-explicit-njobs-on-a-191-mib-highly-repetitive-journalctl-log-file).  See comments there.
+
+## j-205M
+
+[journalctl(1)](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html) log text
+for 3 months of Fedora 41 Linux usage.
+[xsane(1)](http://sane-project.org/sane-frontends.html) dominates the logging with 66% of the 1978634 lines
+and 63% of the 204.4 MiB.  10 random lines from the file, slightly masked to conserve privacy:
+```
+$ shuf -n10 journalctl-HOSTNAME_fc41_... | perl -pe 's/CENSORED/HOSTNAME/g;s/^\S{3}/mmm/'
+mmm 15 18:10:51 HOSTNAME xsane[13437]: GFileInfo created without standard::is-backup
+mmm 15 18:29:17 HOSTNAME xsane[13437]: file ../gio/gfileinfo.c: line 1654 (g_file_info_get_is_backup): should not be reached
+mmm 11 18:22:24 HOSTNAME xsane[18820]: file ../gio/gfileinfo.c: line 1632 (g_file_info_get_is_hidden): should not be reached
+mmm 04 17:06:31 HOSTNAME xsane[3485]: GFileInfo created without standard::is-backup
+mmm 15 08:26:55 HOSTNAME kernel: integrity: Loading X.509 certificate: UEFI:db
+mmm 16 13:45:32 HOSTNAME kernel: CPU topo: Num. threads per package:   6
+mmm 15 18:37:16 HOSTNAME xsane[13437]: GFileInfo created without standard::is-hidden
+mmm 15 18:02:54 HOSTNAME xsane[13437]: GFileInfo created without standard::is-backup
+mmm 22 15:03:11 HOSTNAME xsane[4622]: file ../gio/gfileinfo.c: line 1654 (g_file_info_get_is_backup): should not be reached
+mmm 16 18:24:54 HOSTNAME systemd[1]: Stopped fstrim.timer - Discard unused filesystem blocks once a week.
+```
+Some compression ratios:
+
+*   1.7 kanzi -x64 -b 64m -t RLT+TEXT -e NONE
+*   2.0 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e NONE
+*   2.0 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e NONE
+*   4.6 kanzi -x64 -b 64m -l 8
+*   4.6 kanzi -x64 -b 64m -t RLT+TEXT -e TPAQ
+*  15.0 kanzi -x64 -l 8
+*  19.2 gzip -9
+*  23.5 kanzi -x64 -b 64m -t LZ -e NONE
+*  27.6 kanzi -x64 -b 64m -l 1
+*  30.0 bzip2
+*  36.9 kanzi -x64 -b 64m -l 2
+*  50.4 kanzi -x64 -b 64m -l 3
+*  52.1 kanzi -x64 -b 64m -t ROLZ -e NONE
+*  55.6 kanzi -x64 -l 9
+*  55.8 kanzi -x64 -b 64m -l 9
+*  61.2 kanzi -x64 -b 96m -l 9
+*  62.6 kanzi -x64 -b 64m -l 4
+*  72.2 kanzi -x64 -b 64m -l 5
+*  73.3 xz -T1
+*  78.3 zstd -19
+*  80.0 7za a -m0=ppmd:mem=31:o=32
+*  80.8 bzip3
+*  83.2 kanzi -x64 -b 256m -l 9
+*  87.4 kanzi -x64 -b 64m -l 6
+*  88.0 zstd --ultra -22
+*  89.5 xz -T1 -e
+*  93.7 kanzi -x64 -b 64m -l 7
+* 104.0 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
+* 109.3 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
+* 113.7 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
+* 116.8 kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX
+* 124.1 bzip3 -b256
+* 135.7 zpaq a ... -m56
+* 137.2 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQ
+* 137.5 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQ
+* 147.1 kanzi -x64 -b 256m -t BWT+MTFT+RLT -e TPAQX
+* 150.8 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
+* 154.1 zpaq a ... -m58
+* 160.4 kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX
+* 181.9 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
+* 181.9 kanzi -x64 -b 256m -t RLT+TEXT+PACK -e TPAQX
+* 183.2 kanzi -x64 -b 256m -t TEXT+PACK+RLT -e TPAQX
+
+Note how extremely poorly kanzi level 8 performs for this file, even worse than gzip (and kanzi level 1).
+
+Kanzi level 9 is also far from optimal: With block size 64m it's worse than level 4-7, zstd level 19+
+and 1-threaded default xz; with the optimal block size of 256m it's still worse than kanzi level 6-7,
+best zstd and xz with option -e.
+
+Adding in the PACK transform, in addition to the RLT and TEXT
+[[Home|already part of level 8 and 9]],
+fixes the problem (without need of any LZ or BWT variant),
+giving compression ratios even better than zpaq for the same choice of block size (64 MiB or 256 MiB).
 
 ## j-8M
 
@@ -620,12 +756,14 @@ Some compression ratios (64m and 256m numbers are exactly the same for kanzi for
 * 13.1 gzip -9
 * 20.5 bzip2
 * 44.7 kanzi -x64 -b 64m -l 6
+* 48.0 zstd --ultra -22
 * 48.8 bzip3
 * 50.6 7za a -m0=ppmd:mem=28:o=14
 * 51.6 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 54.9 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 55.7 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 68.4 kanzi -x64 -b 64m -l 9
+* 70.0 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
 * 70.0 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 70.1 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 73.9 zpaq a ... -m56
@@ -650,6 +788,7 @@ $ 7za x -so v-s4a.8M.7z | (head -5;echo ...;tail -5)
 Some compression ratios (64m and 256m numbers are exactly the same for kanzi for this 8 MiB file):
 
 * 15.1 gzip -9
+* 20.5 zstd --ultra -22
 * 22.8 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 24.6 bzip2
 * 27.6 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
@@ -659,6 +798,7 @@ Some compression ratios (64m and 256m numbers are exactly the same for kanzi for
 * 32.8 kanzi -x64 -b 64m -l 9
 * 34.2 kanzi -x64 -b 64m -t PACK+ZRLT+PACK -e TPAQX
 * 34.9 7za a -m0=ppmd:mem=28:o=14
+* 35.0 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
 * 35.0 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 35.0 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 35.0 kanzi -x64 -b 64m -t PACK -e TPAQX
@@ -685,15 +825,18 @@ $ kanzi -d < middle-32M.log.knz | (head -5;echo ...;tail -5;echo)
 Some compression ratios:
 
 * 16.0 gzip -9
+* 21.2 zstd --ultra -22
 * 23.1 bzip2
 * 24.4 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 25.2 kanzi -x64 -b 64m -l 9
 * 25.7 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 25.9 kanzi -x64 -b 64m -l 6
 * 26.2 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
+* 29.5 kanzi -x64 -b 64m -l 7
 * 29.6 bzip3 -b256
 * 33.5 7za a -m0=ppmd:mem=26:o=13
 * 33.7 7za a -m0=ppmd:mem=28:o=14
+* 34.2 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
 * 34.2 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 34.2 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 34.2 kanzi -x64 -b 64m -t PACK -e TPAQX
@@ -726,6 +869,7 @@ Some compression ratios:
 * 13.5 bzip2
 * 20.2 bzip3 -b256
 * 21.3 kanzi -x64 -b 64m -l 6
+* 22.0 zstd --ultra -22
 * 22.2 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 22.7 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 23.2 7za a -m0=ppmd:mem=31:o=32
@@ -734,16 +878,18 @@ Some compression ratios:
 * 30.4 kanzi -x64 -b 256m -t RLT+TEXT+PACK -e TPAQX
 * 30.4 kanzi -x64 -b 64m -l 9
 * 30.5 kanzi -x64 -b 64m -t TEXT -e TPAQX
+* 30.5 kanzi -x64 -b 256m -t TEXT+PACK+RLT -e TPAQX
 * 30.5 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
 * 31.0 kanzi -x64 -b 64m -t NONE -e TPAQX
 * 31.0 kanzi -x64 -b 64m -t RLT -e TPAQX
 * 32.3 kanzi -x64 -b 64m -t PACK -e TPAQX
 * 32.3 kanzi -x64 -b 256m -t RLT+PACK -e TPAQX
+* 32.9 zpaq a ... -m56
 * 33.2 zpaq a ... -m58
 
 ## size-v05
 
-The output of [size-kanzi-algos-etc.sh version 5](https://github.com/udickow/kanzi-testing-scripts/blob/b37887610a766ffdb134784f1dd52134a0442f9e/size-kanzi-algos-etc.sh) on the xwd test file (next file in this list):
+The 1.7 MiB output of [size-kanzi-algos-etc.sh version 5](https://github.com/udickow/kanzi-testing-scripts/blob/b37887610a766ffdb134784f1dd52134a0442f9e/size-kanzi-algos-etc.sh) on the xwd test file (next file in this list):
 ```
 $ xzcat size-kanzi-algos-etc-v05-xwd_eb_tv2_del1...xz | (head -5;echo ...;tail -5)
 lør  4 jan 16:44:05 CET 2025
@@ -761,6 +907,7 @@ lør  4 jan 17:18:08 CET 2025
 Some compression ratios:
 
 *  8.7 gzip -9
+* 12.3 zstd --ultra -22
 * 12.9 bzip2
 * 13.4 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 14.4 kanzi -x64 -b 64m -l 6
@@ -768,6 +915,7 @@ Some compression ratios:
 * 15.0 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 15.7 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 18.2 7za a -m0=ppmd:mem=26:o=13
+* 20.5 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 20.5 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 20.7 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
 * 22.9 kanzi -x64 -b 64m -l 9
@@ -789,6 +937,7 @@ eb-tv2-del1.xwd: XWD X Window Dump image data, "Ekstra Bladet - Who the CENSORED
 Some compression ratios:
 
 * 4.1 gzip -9
+* 4.7 zstd --ultra -22
 * 5.5 bzip2
 * 5.6 7za a -m0=ppmd:mem=26:o=22
 * 5.7 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
@@ -830,11 +979,14 @@ Some compression ratios:
 * 5.1 kanzi -x64 -b 64m -l 6
 * 5.2 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 5.3 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
+* 5.3 zstd --ultra -22
 * 5.4 bzip3
 * 5.5 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 5.7 7za a -m0=ppmd:mem=28:o=14
 * 5.9 kanzi -x64 -b 64m -l 9
+* 5.9 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 5.9 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
+* 5.9 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 6.0 kanzi -x64 -b 64m -t ZRLT+RLT -e TPAQX
 * 6.1 zpaq a ... -m56
 
@@ -858,6 +1010,7 @@ tir okt  3 13:43:44 CEST 2017
 Some compression ratios:
 
 *  9.9 gzip -9
+* 13.0 zstd --ultra -22
 * 13.1 bzip2
 * 14.1 bzip3
 * 14.1 kanzi -x64 -b 64m -l 6
@@ -865,6 +1018,7 @@ Some compression ratios:
 * 14.9 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 15.1 7za a -m0=ppmd:mem=26:o=13
 * 15.2 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
+* 20.1 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 22.7 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 22.8 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
 * 22.9 kanzi -x64 -b 64m -l 9
@@ -895,12 +1049,14 @@ Some compression ratios:
 * 15.8 bzip3 -b256
 * 15.9 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 16.0 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
+* 16.3 zstd --ultra -22
 * 17.1 7za a -m0=ppmd:mem=28:o=14
 * 18.3 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
+* 23.8 kanzi -x64 -b 64m -t RLT+TEXT+PACK -e TPAQX
 * 25.9 kanzi -x64 -b 64m -t ZRLT+RLT -e TPAQX
 * 26.1 kanzi -x64 -b 64m -l 9
-* 26.2 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 26.2 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
+* 26.2 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
 * 27.2 zpaq a ... -m56
 
 ## .wine
@@ -928,7 +1084,10 @@ Some compression ratios:
 * 3.4 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 3.6 bzip3 -b256
 * 3.7 7za a -m0=ppmd:mem=31:o=32
+* 4.1 zstd --ultra -22
 * 4.4 xz -T1 --lzma2=preset=9e,dict=256MiB
+* 4.7 kanzi -x64 -b 256m -t RLT+TEXT+PACK -e TPAQX
+* 4.7 kanzi -x64 -b 256m -t TEXT+PACK+RLT -e TPAQX
 * 4.7 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
 * 4.8 kanzi -x64 -b 64m -l 9
 * 4.9 kanzi -x64 -b 256m -l 9
@@ -936,36 +1095,36 @@ Some compression ratios:
 
 ## Median
 
-The median of the 28 values for the given algorithm, i.e. the mean of number 14 and 15 in sorted order.
+The median of the 29 values for the given algorithm, i.e. the mean of number 14 and 15 in sorted order.
 
 Some medians of compression ratios:
 
-*  9.7 gzip -9
-* 13.0 bzip2
-* 16.0 lrzip -p1
-* 17.8 zstd --ultra -22
-* 18.1 lrzip -zp1
-* 18.6 bzip3
-* 19.7 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
-* 19.8 bzip3 -b256
-* 20.8 kanzi -x64 -b 64m -l 6
-* 21.6 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
-* 21.7 kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX
-* 21.7 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
-* 23.4 7za a -m0=ppmd:mem=31:o=32
-* 24.9 zpaq a ... -m46
-* 26.5 kanzi -x64 -b 256m -l 9
-* 26.5 kanzi -x64 -b 64m -l 9
-* 26.7 kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX
-* 26.8 kanzi -x64 -b 64m -t MM+ZRLT -e TPAQX
-* 27.0 kanzi -x64 -b 64m -t ZRLT+RLT -e TPAQX
-* 27.2 kanzi -x64 -b 64m -t RLT -e TPAQX
-* 29.1 kanzi -x64 -b 256m -t RLT+TEXT+PACK -e TPAQX
-* 29.2 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
-* 29.2 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
-* 29.2 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
-* 29.5 kanzi -x64 -b 64m -t PACK -e TPAQX
-* 29.5 kanzi -x64 -b 64m -t PACK+ZRLT+PACK -e TPAQX
-* 29.6 kanzi -x64 -b 256m -t RLT+PACK -e TPAQX
-* 30.1 zpaq a ... -m56
-* 30.3 zpaq a ... -m58
+*  9.9 gzip -9
+* 13.1 bzip2
+* 18.1 lrzip -p1
+* 19.3 zstd --ultra -22
+* 19.5 bzip3
+* 20.2 bzip3 -b256
+* 20.6 lrzip -zp1
+* 21.2 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
+* 21.3 kanzi -x64 -b 64m -l 6
+* 22.2 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
+* 22.7 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
+* 22.8 kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX
+* 23.7 7za a -m0=ppmd:mem=31:o=32
+* 25.8 zpaq a ... -m46
+* 27.0 kanzi -x64 -b 256m -l 9
+* 27.0 kanzi -x64 -b 64m -l 9
+* 27.1 kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX
+* 28.2 kanzi -x64 -b 64m -t ZRLT+RLT -e TPAQX
+* 28.2 kanzi -x64 -b 64m -t MM+ZRLT -e TPAQX
+* 28.3 kanzi -x64 -b 64m -t RLT -e TPAQX
+* 30.4 kanzi -x64 -b 256m -t RLT+TEXT+PACK -e TPAQX
+* 30.5 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
+* 30.5 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
+* 30.5 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
+* 32.3 kanzi -x64 -b 64m -t PACK+ZRLT+PACK -e TPAQX
+* 32.3 kanzi -x64 -b 64m -t PACK -e TPAQX
+* 32.3 kanzi -x64 -b 256m -t RLT+PACK -e TPAQX
+* 32.9 zpaq a ... -m56
+* 33.2 zpaq a ... -m58
