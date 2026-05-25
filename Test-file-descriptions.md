@@ -1,4 +1,4 @@
-# Description and some compression ratios of each of the 29 test files
+# Description and some compression ratios of each of the 30 test files
 
 The first 5 files in the set come from standard compression benchmarks.
 
@@ -180,8 +180,10 @@ Some compression ratios:
 * 6.4 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 7.1 bzip2
 * 7.2 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
+* 7.3 kanzi -x64 -b 64m -t BWT+LZP -e TPAQ
 * 7.5 kanzi -x64 -b 64m -l 6
 * 7.6 bzip3
+* 7.6 kanzi -x64 -b 64m -l 7
 * 7.7 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 8.2 7za a -m0=ppmd:mem=28:o=14
 * 8.4 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
@@ -209,6 +211,7 @@ Some compression ratios:
 
 * 18.2 gzip -9
 * 42.2 zstd --ultra -22
+* 46.2 kanzi -x 64 -b 64m -l 7
 * 46.2 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
 * 46.2 zpaq a ... -m46
 * 47.2 7za a -m0=ppmd:mem=31:o=32
@@ -218,6 +221,7 @@ Some compression ratios:
 * 54.7 zpaq a ... -m56
 * 59.5 kanzi -x64 -b 64m -l 6
 * 60.1 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
+* 60.7 kanzi -x64 -b 64m -t BWT+LZP -e TPAQ
 * 63.7 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 67.5 kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX
 * 68.1 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
@@ -267,6 +271,7 @@ Some compression ratios:
 * 253.2 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
 * 261.8 zpaq a ... -m46
 * 273.8 kanzi -x64 -b 64m -l 5
+* 311.7 kanzi -x64 -b 64m -t BWT+LZP -e TPAQ
 * 323.3 kanzi -x64 -b 64m -l 6
 * 352.1 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
 * 411.4 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
@@ -331,6 +336,7 @@ Some compression ratios:
 * 198.8 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e FPAQ
 * 199.4 kanzi -x64 -b 64m -l 5
 * 215.3 kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX
+* 220.9 kanzi -x64 -b 64m -t BWT+LZP -e TPAQ
 * 222.7 kanzi -x64 -b 64m -l 6
 * 227.1 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
 * 228.1 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQX
@@ -343,6 +349,55 @@ Best kanzi is almost 3.5 times better for size than level 9.
 
 Even the very fast level 4 creates slightly smaller output than level 9.
 But again the BWT(S) is the most useful transform here to shrink the thousands of identical lines to a very small size.
+
+## vlog-rnd
+
+First 64 MiB of a calculation log file with very close to randomly ordered lines
+(permutations of pair numbers 2 to 20 produced by [shuf -i 2-20](https://www.man7.org/linux/man-pages/man1/shuf.1.html)):
+```
+$ kanzi -d < v-20p10r-s5-try7-unsorted.64M.knz |(head -5;echo ...;tail -5);echo
+17 6 18 12 5 10 16 20 14 8 4 2 15 13 9 11 7 3 19: Qf= 99.17, sd=  2.22, d4=  2.97, Qc= 99.13, s=0.094, Qo= 86.79, P=20, S=4500, N=190, Qf1av= 98.30, Qf1max= 98.65
+12 10 19 3 17 13 16 18 2 5 14 20 6 7 15 9 4 11 8: Qf= 99.13, sd=  2.27, d4=  2.92, Qc= 99.09, s=0.096, Qo= 86.34, P=20, S=4500, N=190, Qf1av= 98.25, Qf1max= 98.51
+12 8 19 3 7 14 5 10 9 18 17 11 6 15 20 16 13 4 2: Qf= 99.27, sd=  2.08, d4=  2.71, Qc= 99.24, s=0.088, Qo= 85.66, P=20, S=4500, N=190, Qf1av= 98.38, Qf1max= 98.56
+17 9 4 7 2 3 15 11 14 12 8 5 13 10 6 20 19 16 18: Qf= 99.11, sd=  2.29, d4=  3.06, Qc= 99.07, s=0.097, Qo= 86.11, P=20, S=4500, N=190, Qf1av= 98.23, Qf1max= 98.43
+15 8 3 19 13 20 5 11 2 14 9 4 7 10 6 12 16 18 17: Qf= 99.16, sd=  2.23, d4=  2.79, Qc= 99.12, s=0.094, Qo= 86.34, P=20, S=4500, N=190, Qf1av= 98.27, Qf1max= 98.59
+...
+15 14 18 13 11 10 4 16 9 8 19 3 5 7 6 12 20 2 17: Qf= 99.14, sd=  2.25, d4=  2.98, Qc= 99.10, s=0.095, Qo= 86.79, P=20, S=4500, N=190, Qf1av= 98.28, Qf1max= 98.71
+14 5 13 16 19 18 3 11 9 10 20 6 8 4 15 12 2 7 17: Qf= 99.16, sd=  2.23, d4=  3.01, Qc= 99.12, s=0.094, Qo= 87.25, P=20, S=4500, N=190, Qf1av= 98.25, Qf1max= 98.52
+9 6 20 13 18 7 14 3 8 5 11 12 16 17 2 15 19 10 4: Qf= 99.14, sd=  2.25, d4=  2.90, Qc= 99.10, s=0.095, Qo= 87.02, P=20, S=4500, N=190, Qf1av= 98.27, Qf1max= 98.77
+4 18 7 19 13 11 6 2 20 17 14 10 12 15 3 8 5 16 9: Qf= 99.24, sd=  2.12, d4=  2.80, Qc= 99.21, s=0.089, Qo= 87.25, P=20, S=4500, N=190, Qf1av= 98.37, Qf1max= 98.76
+13 9 15 3 16 14 12 5 4 19 6 20 7 17 8 18 10 2 11: Qf= 99.20, sd=  2.18, d4=  2.85, Qc= 99.16, s=0.092, Qo= 85.44, P=20, S=4500, N=190,
+```
+The log file is similar to [vlog-top](#vlog-top) and [vlog-mid](#vlog-mid) except for the very important difference that this one is *not* sorted after the end of the calculations (here total qualities after the 5th evening of a repeated 20 pair 10 round bridge tournament with the given permutation for section 5).
+
+Some compression ratios:
+
+*  5.5 kanzi -x64 -b 64m -l 8
+*  5.9 kanzi -x64 -b 64m -l 3
+*  6.5 gzip -9
+*  8.5 kanzi -x64 -b 64m -l 4
+*  9.1 zstd --ultra -22
+*  9.3 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
+*  9.8 kanzi -x64 -b 64m -l 9
+* 10.8 bzip2
+* 11.4 7za a -m0=ppmd:mem=31:o=32
+* 11.8 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQ
+* 12.1 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
+* 12.1 kanzi -x64 -b 64m -t PACK -e TPAQX
+* 12.1 kanzi -x64 -b 64m -l 5
+* 12.2 bzip3
+* 12.3 kanzi -x64 -b 64m -l 6
+* 12.3 zpaq a ... -m56
+* 12.3 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
+* 12.4 kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX
+* 12.4 bzip3 -b256
+* 12.4 zpaq a ... -m46
+* 12.5 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
+* 12.6 kanzi -x64 -b 64m -l 7
+* 12.6 kanzi -x64 -b 64m -t BWT+LZP -e TPAQ
+
+The compression factor for kanzi level 8 with 64m block size is horribly low as for the sorted [vlog-mid](#vlog-mid) log, and level 9 is worse than both bzip2, level 5 and bzip3.
+But here for the unsorted one the BWT(S) is so useful a transformation that the best kanzi combinations beat all tested zpaq presets, including the BWT-focused -m46.
 
 ## hcp
 
@@ -824,6 +879,7 @@ $ kanzi -d < middle-32M.log.knz | (head -5;echo ...;tail -5;echo)
 ```
 Some compression ratios:
 
+* 10.3 kanzi -x64 -b 64m -l 8
 * 16.0 gzip -9
 * 21.2 zstd --ultra -22
 * 23.1 bzip2
@@ -844,6 +900,8 @@ Some compression ratios:
 * 41.2 zpaq a ... -m56
 
 Here in the middle of the sorted log, the size differences between kanzi level 9, best kanzi and zpaq are much larger than at the start of the sorted log (and best 7za ppmd now a bit larger than best kanzi instead of smaller).
+
+The compression factor for kanzi level 8 is extremely bad for this file, a lot worse than gzip.
 
 The first 32 MiB of the 5.1 GiB sorted log file were attached to [kanzi issue 21](https://github.com/flanglet/kanzi/issues/21).
 
@@ -1095,36 +1153,37 @@ Some compression ratios:
 
 ## Median
 
-The median of the 29 values for the given algorithm, i.e. the mean of number 14 and 15 in sorted order.
+The median of the 30 values for the given algorithm, i.e. the mean of number 15 and 16 in sorted order.
 
 Some medians of compression ratios:
 
-*  9.9 gzip -9
-* 13.1 bzip2
-* 18.1 lrzip -p1
-* 19.3 zstd --ultra -22
-* 19.5 bzip3
-* 20.2 bzip3 -b256
-* 20.6 lrzip -zp1
-* 21.2 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
-* 21.3 kanzi -x64 -b 64m -l 6
-* 22.2 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
-* 22.7 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
-* 22.8 kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX
-* 23.7 7za a -m0=ppmd:mem=31:o=32
-* 25.8 zpaq a ... -m46
-* 27.0 kanzi -x64 -b 256m -l 9
-* 27.0 kanzi -x64 -b 64m -l 9
-* 27.1 kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX
-* 28.2 kanzi -x64 -b 64m -t ZRLT+RLT -e TPAQX
-* 28.2 kanzi -x64 -b 64m -t MM+ZRLT -e TPAQX
-* 28.3 kanzi -x64 -b 64m -t RLT -e TPAQX
-* 30.4 kanzi -x64 -b 256m -t RLT+TEXT+PACK -e TPAQX
-* 30.5 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
-* 30.5 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
-* 30.5 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
-* 32.3 kanzi -x64 -b 64m -t PACK+ZRLT+PACK -e TPAQX
-* 32.3 kanzi -x64 -b 64m -t PACK -e TPAQX
-* 32.3 kanzi -x64 -b 256m -t RLT+PACK -e TPAQX
-* 32.9 zpaq a ... -m56
-* 33.2 zpaq a ... -m58
+*  9.7 gzip -9
+* 13.0 bzip2
+* 16.0 lrzip -p1
+* 17.8 zstd --ultra -22
+* 18.1 lrzip -zp1
+* 18.6 bzip3
+* 19.7 xz -T1 --lzma2=preset=9e,lc=4,pb=0,dict=256MiB
+* 19.8 bzip3 -b256
+* 20.8 kanzi -x64 -b 64m -l 6
+* 21.6 kanzi -x64 -b 64m -t BWTS+MTFT+RLT -e TPAQ
+* 21.7 kanzi -x64 -b 64m -t BWT+MTFT+RLT -e TPAQX
+* 21.7 kanzi -x64 -b 64m -t TEXT+BWTS+SRT+ZRLT -e TPAQ
+* 22.2 kanzi -x64 -b 64m -t BWT+LZP -e TPAQ
+* 23.4 7za a -m0=ppmd:mem=31:o=32
+* 24.9 zpaq a ... -m46
+* 26.5 kanzi -x64 -b 256m -l 9
+* 26.5 kanzi -x64 -b 64m -l 9
+* 26.7 kanzi -x64 -b 256m -t TEXT+RLT+LZP+PACK+RLT -e TPAQX
+* 26.8 kanzi -x64 -b 64m -t MM+ZRLT -e TPAQX
+* 27.0 kanzi -x64 -b 64m -t ZRLT+RLT -e TPAQX
+* 27.2 kanzi -x64 -b 64m -t RLT -e TPAQX
+* 29.1 kanzi -x64 -b 256m -t RLT+TEXT+PACK -e TPAQX
+* 29.2 kanzi -x64 -b 64m -t TEXT+RLT+PACK -e TPAQX
+* 29.2 kanzi -x64 -b 256m -t TEXT+RLT+PACK -e TPAQX
+* 29.2 kanzi -x64 -b 64m -t TEXT+PACK+RLT -e TPAQX
+* 29.5 kanzi -x64 -b 64m -t PACK+ZRLT+PACK -e TPAQX
+* 29.5 kanzi -x64 -b 64m -t PACK -e TPAQX
+* 29.6 kanzi -x64 -b 256m -t RLT+PACK -e TPAQX
+* 30.1 zpaq a ... -m56
+* 30.3 zpaq a ... -m58
